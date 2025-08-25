@@ -1,0 +1,364 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me - With Backend</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: #4e6cf7;
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+        }
+        
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .form-container {
+            padding: 25px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .input-group input, 
+        .input-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .input-group input:focus, 
+        .input-group textarea:focus {
+            border-color: #4e6cf7;
+            box-shadow: 0 0 0 2px rgba(78, 108, 247, 0.2);
+            outline: none;
+        }
+        
+        .input-group i {
+            position: absolute;
+            right: 15px;
+            top: 42px;
+            color: #777;
+        }
+        
+        .input-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        button {
+            width: 100%;
+            padding: 16px;
+            background: #4e6cf7;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            box-shadow: 0 4px 10px rgba(78, 108, 247, 0.4);
+        }
+        
+        button:hover {
+            background: #3a57d5;
+        }
+        
+        button:active {
+            transform: translateY(2px);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .notification.error {
+            background: #f44336;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .backend-options {
+            padding: 15px 25px;
+            background: #f5f7ff;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .backend-options h3 {
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .option-select {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .option-select button {
+            flex: 1;
+            padding: 10px;
+            font-size: 14px;
+            background: #e0e0e0;
+            color: #555;
+            box-shadow: none;
+        }
+        
+        .option-select button.active {
+            background: #4e6cf7;
+            color: white;
+        }
+        
+        .option-desc {
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.4;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 12px;
+            }
+            
+            .header {
+                padding: 20px 15px;
+            }
+            
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+            
+            .option-select {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Get In Touch</h1>
+            <p>Fill out the form below and I'll contact you soon</p>
+        </div>
+        
+        <div class="form-container">
+            <form id="contactForm">
+                <div class="input-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your full name" required>
+                    <i class="fas fa-user"></i>
+                </div>
+                
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email address" required>
+                    <i class="fas fa-envelope"></i>
+                </div>
+                
+                <div class="input-group">
+                    <label for="phone">Phone Number (optional)</label>
+                    <input type="tel" id="phone" placeholder="Enter your phone number">
+                    <i class="fas fa-phone"></i>
+                </div>
+                
+                <div class="input-group">
+                    <label for="address">Address</label>
+                    <input type="text" id="address" placeholder="Enter your full address" required>
+                    <i class="fas fa-home"></i>
+                </div>
+                
+                <div class="input-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" placeholder="Tell me how I can help you" required></textarea>
+                </div>
+                
+                <button type="submit" id="submitBtn">Send Message <i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+        
+        <div class="backend-options">
+            <h3>Backend Options</h3>
+            <div class="option-select">
+                <button id="simulatedBtn" class="active">Simulated Backend</button>
+                <button id="formsubmitBtn">FormSubmit Service</button>
+            </div>
+            <div class="option-desc">
+                <p id="optionDesc">Using simulated backend for demonstration. Form data will be displayed in the console.</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Your information is secure and will only be used to contact you</p>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">
+        Message sent successfully! I'll contact you soon.
+    </div>
+
+    <script>
+        // Backend selection
+        let backendOption = 'simulated';
+        const simulatedBtn = document.getElementById('simulatedBtn');
+        const formsubmitBtn = document.getElementById('formsubmitBtn');
+        const optionDesc = document.getElementById('optionDesc');
+        const notification = document.getElementById('notification');
+        const form = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        
+        simulatedBtn.addEventListener('click', () => {
+            backendOption = 'simulated';
+            simulatedBtn.classList.add('active');
+            formsubmitBtn.classList.remove('active');
+            optionDesc.textContent = 'Using simulated backend for demonstration. Form data will be displayed in the console.';
+            form.action = '#';
+        });
+        
+        formsubmitBtn.addEventListener('click', () => {
+            backendOption = 'formsubmit';
+            simulatedBtn.classList.remove('active');
+            formsubmitBtn.classList.add('active');
+            optionDesc.textContent = 'Using FormSubmit.co service. Form data will be sent to your email. Replace the email in the code with your own.';
+            form.action = 'https://formsubmit.co/your@email.com';
+        });
+        
+        // Form submission handler
+        form.addEventListener('submit', async function(e) {
+            if (backendOption === 'simulated') {
+                e.preventDefault();
+                
+                // Show loading state
+                submitBtn.innerHTML = 'Sending... <i class="fas fa-spinner fa-spin"></i>';
+                submitBtn.disabled = true;
+                
+                // Simulate API call delay
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                // Get form values
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const phone = document.getElementById('phone').value;
+                const address = document.getElementById('address').value;
+                const message = document.getElementById('message').value;
+                
+                // Log the data (simulates sending to backend)
+                console.log('Contact form submission:');
+                console.log('Name:', name);
+                console.log('Email:', email);
+                console.log('Phone:', phone);
+                console.log('Address:', address);
+                console.log('Message:', message);
+                
+                // Show success notification
+                notification.textContent = "Message sent successfully! I'll contact you soon.";
+                notification.classList.remove('error');
+                notification.classList.add('show');
+                
+                // Reset button state
+                submitBtn.innerHTML = 'Send Message <i class="fas fa-paper-plane"></i>';
+                submitBtn.disabled = false;
+                
+                // Reset the form
+                this.reset();
+                
+                // Hide notification after 4 seconds
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 4000);
+            } else {
+                // For FormSubmit, we'll let it handle the submission
+                // But we'll still show a notification
+                notification.textContent = "Redirecting to form service...";
+                notification.classList.remove('error');
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+        });
+        
+        // Simple form validation
+        const inputs = form.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('blur', () => {
+                if (input.checkValidity()) {
+                    input.style.borderColor = '#4CAF50';
+                } else {
+                    input.style.borderColor = '#f44336';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
